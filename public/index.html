@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura | A Premium Blogging & Conversational Sanctuary</title>
+  
+  <!-- SEO & Metadata -->
+  <meta name="description" content="A premium, state-of-the-art blogging platform and collaborative sanctuary. Read, write, and engage with beautifully crafted articles and interactive conversations.">
+  <meta name="keywords" content="blog, glassmorphism, full-stack, design, comments, articles, interactive, creative writing">
+  
+  <!-- Favicon Mock -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Custom CSS Design System -->
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Atmospheric Gradient Glowing Background Blobs -->
+  <div class="ambient-glow bg-blob-1" id="glow-blob-1"></div>
+  <div class="ambient-glow bg-blob-2" id="glow-blob-2"></div>
+  <div class="ambient-glow bg-blob-3" id="glow-blob-3"></div>
+
+  <!-- Main Layout Shell -->
+  <div class="app-container">
+    
+    <!-- Premium Header Navigation -->
+    <header class="main-header glass-element">
+      <div class="header-content container">
+        <a href="/" class="brand-logo" id="btn-logo">
+          <span class="logo-spark">✨</span>
+          <span class="logo-text">AURA</span>
+        </a>
+
+        <!-- Category Quick Links (Desktop Navigation) -->
+        <nav class="nav-menu" id="desktop-nav">
+          <a href="/" class="nav-link active" data-category="All" id="nav-all">All Stories</a>
+          <a href="/" class="nav-link" data-category="Design" id="nav-design">Design</a>
+          <a href="/" class="nav-link" data-category="Technology" id="nav-tech">Technology</a>
+          <a href="/" class="nav-link" data-category="Community" id="nav-community">Community</a>
+        </nav>
+
+        <!-- Right Side Actions: Auth / Profile / Theme Toggle -->
+        <div class="header-actions">
+          <!-- Theme Toggle Button -->
+          <button class="theme-toggle-btn glass-btn" id="btn-theme-toggle" aria-label="Toggle visual theme">
+            <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+
+          <!-- Dynamic Auth Area -->
+          <div class="auth-area" id="auth-header-area">
+            <!-- Loading Indicator placeholder before JS mounts -->
+            <div class="skeleton-btn"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main View Display Area -->
+    <main class="main-content" id="app-view">
+      <!-- Full-screen dynamic content will be injected here via client JS -->
+      <div class="initial-loader">
+        <div class="loader-spinner"></div>
+        <p>Aligning stars and loading creative spaces...</p>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer glass-element">
+      <div class="footer-content container">
+        <p class="copyright-text">&copy; 2026 Aura Platform. Made for lovers of beautiful web interfaces.</p>
+        <div class="footer-links">
+          <a href="#" class="footer-link">Privacy Policy</a>
+          <a href="#" class="footer-link">Terms of Service</a>
+          <a href="https://github.com" target="_blank" rel="noopener" class="footer-link">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- AUTHENTICATION DIALOG (Modal overlay) -->
+  <div class="modal-overlay hidden" id="auth-modal">
+    <div class="modal-container glass-element card-glow">
+      <!-- Modal Close Button -->
+      <button class="modal-close-btn" id="btn-modal-close" aria-label="Close modal">&times;</button>
+      
+      <!-- Logo inside Modal -->
+      <div class="modal-brand">
+        <span class="logo-spark">✨</span>
+        <span class="logo-text">AURA</span>
+      </div>
+
+      <!-- Tab Switcher -->
+      <div class="modal-tabs">
+        <button class="modal-tab-btn active" id="tab-login-btn">Log In</button>
+        <button class="modal-tab-btn" id="tab-register-btn">Sign Up</button>
+      </div>
+
+      <!-- Error Notification box inside Modal -->
+      <div class="modal-error-box hidden" id="modal-error-message"></div>
+
+      <!-- 1. LOGIN FORM -->
+      <form class="modal-form" id="form-login">
+        <div class="form-group">
+          <label for="login-username">Username or Email</label>
+          <input type="text" id="login-username" placeholder="Type your username or email..." required autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" placeholder="Enter your secure password..." required autocomplete="current-password">
+        </div>
+        <button type="submit" class="submit-btn primary-gradient-btn" id="btn-submit-login">
+          <span>Unlocking access</span>
+          <div class="btn-spinner hidden"></div>
+        </button>
+      </form>
+
+      <!-- 2. REGISTER FORM -->
+      <form class="modal-form hidden" id="form-register">
+        <div class="form-group">
+          <label for="register-username">Username</label>
+          <input type="text" id="register-username" placeholder="e.g. creative_writer" required autocomplete="username" minlength="3">
+          <span class="input-hint">At least 3 characters. Letters, numbers, underscores.</span>
+        </div>
+        <div class="form-group">
+          <label for="register-email">Email Address</label>
+          <input type="email" id="register-email" placeholder="e.g. write@aurora.com" required autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label for="register-password">Password</label>
+          <input type="password" id="register-password" placeholder="Create a strong password..." required autocomplete="new-password" minlength="6">
+          <span class="input-hint">At least 6 characters.</span>
+        </div>
+        <button type="submit" class="submit-btn primary-gradient-btn" id="btn-submit-register">
+          <span>Creating your sanctuary</span>
+          <div class="btn-spinner hidden"></div>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div class="toast-container" id="toast-root"></div>
+
+  <!-- Core Single Page Frontend Script Architecture -->
+  <script src="/js/api.js"></script>
+  <script src="/js/router.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
